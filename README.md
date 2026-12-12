@@ -1,31 +1,37 @@
 # Word-Fall
 
-![demo](demo.png)
+A Flask web interface for submitting score entries to Wordwall leaderboards. The browser collects a name, score, completion time, activity ID, and template selection; the Python backend forwards the entry to Wordwall.
 
-A website to replicate requests of the game Wordwall
+This is an independent educational project and is not affiliated with Wordwall. Use it only with activities you own or have permission to test. The third-party endpoint may change without notice.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+![Word-Fall interface](demo.png)
 
-## Project Overview
+## Run locally
 
-WordFall is a technical case study in application reverse-engineering and state machine simulation. The goal of this project was to analyze closed-source, interactive web components (specifically Leaderboards) and rebuild the core API from the ground up using open-source web technologies.
+Requires Python 3 with `venv` and `pip`.
 
-By analyzing DOM behavior and data schemas, this project successfully replicates a real-time game loop while keeping the core game logic entirely decoupled from the rendering layer.
+```sh
+git clone https://github.com/Obsivium/Word-Fall.git
+cd Word-Fall
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m flask --app app run
+```
 
-> **Disclaimer:** This project is an independent educational research initiative. It is not affiliated, associated, authorized, endorsed by, or in any way officially connected with Wordwall or any of its subsidiaries. 
+Open <http://127.0.0.1:5000>. On Windows, activate the environment with `.venv\Scripts\activate` instead.
 
----
+Select a template, fill in the activity details, and submit. The browser converts seconds to milliseconds, calls `/api/addentry`, and redirects to the activity page. The local `OK` response does not confirm that Wordwall accepted the entry; the upstream response is printed in the server terminal.
 
-## Key Features
+## Project layout
 
-* **Decoupled Architecture:** The core input-verification and physics logic are separated from the UI, making it easy to port the engine to other frameworks or graphical libraries.
-* **Lightweight Footprint:** Built with vanilla web standards to optimize memory allocation and ensure smooth performance across various devices.
+- `app.py` — Flask routes and the submission endpoint.
+- `addentry.py` — outgoing request to Wordwall's leaderboard endpoint.
+- `templates/`, `js/`, `styles/` — interface and browser behavior.
+- `json/`, `imgs/`, `fonts/` — interface data and assets.
 
----
+The endpoint has no authentication or input validation. Keep the development server local. Dependencies are pinned to older versions in `requirements.txt` and should be reviewed before any deployment.
 
-## Technical Architecture
+## License
 
-Replicating the functionality of the target platform required a structured, black-box engineering approach:
-
-1. **Schema Extraction:** Emulates how Wordwall initiates a request when the game is done, added support for all types of games with a point system,
-2. **Easy UI** has guides to get the magic number for the request initiation.
+[MIT](LICENSE).
